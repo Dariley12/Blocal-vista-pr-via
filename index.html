@@ -788,6 +788,7 @@ a{color:inherit;text-decoration:none}
 /* Mapa */
 .mp{position:relative;margin:0 10px 12px;height:222px;border:2px solid #111;border-radius:14px;overflow:hidden;background-color:#eef0f3;background-image:linear-gradient(90deg,transparent 46%,#dfe4ea 46%,#dfe4ea 54%,transparent 54%),linear-gradient(transparent 46%,#dfe4ea 46%,#dfe4ea 54%,transparent 54%);background-size:84px 70px;isolation:isolate}
 .mp #map{position:absolute;inset:0;background:transparent}
+.mp .leaflet-tile-pane{filter:grayscale(1) brightness(1.1) contrast(.82) opacity(.92)}
 .leaflet-container{font-family:inherit}
 .leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.7)!important}
 .pin{position:relative;width:44px;height:56px;animation:drop .7s var(--spring) both}
@@ -1003,7 +1004,7 @@ const PIN=`<svg viewBox="0 0 44 56"><path d="M22 53.5S4.5 35 4.5 21.5a17.5 17.5 
 let askedPos=false;
 function initMap(){const box=$('#mp');if(!box||!window.L)return;
 mapObj=L.map('map',{zoomControl:false,attributionControl:true,zoomSnap:.1}).setView(me||CENTRE,16);
-mapObj.attributionControl.setPrefix(false);let errs=0;const tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(mapObj);
+mapObj.attributionControl.setPrefix(false);let errs=0;const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapObj);
 tl.on('tileerror',()=>{if(++errs>2)box.classList.add('off')});tl.on('tileload',()=>box.classList.remove('off'));
 const pts=[];SHOPS.forEach((s,i)=>{const ic=L.divIcon({className:'',html:R(`<div class="pin" style="animation-delay:${.15+i*.06}s">${PIN}<img src="${ci(s.cat)}" alt=""></div>`),iconSize:[44,56],iconAnchor:[22,54]});
 L.marker([s.lat,s.lon],{icon:ic,title:s.n,riseOnHover:true}).addTo(mapObj).on('click',()=>{location.hash='botiga-'+s.id});pts.push([s.lat,s.lon])});
